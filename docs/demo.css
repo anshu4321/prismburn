@@ -39,14 +39,47 @@ header strong {
   font-size: 25px;
   letter-spacing: -1.2px;
 }
-i {
-  display: block;
-  width: 29px;
-  height: 29px;
-  border-radius: 50%;
-  background: conic-gradient(#f9cc9e, #fba8eb, #9ba1ff, #9cecff, #e2fcc1, #f9cc9e);
-  mask: radial-gradient(transparent 0 22%, black 23%);
+header i {
+  width: 36px;
+  height: 36px;
+  background: url('mark.svg') center / contain no-repeat;
 }
+header nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+header nav .studio {
+  border-radius: 8px;
+  background: #a6f1e713;
+  color: var(--mint);
+  border: 1px solid #a6f1e743;
+  padding: 9px 15px;
+}
+@media (max-width: 520px) {
+  header nav {
+    gap: 12px;
+  }
+  header nav a {
+    font-size: 13px;
+  }
+  header nav .studio {
+    padding: 8px;
+  }
+  header strong {
+    gap: 6px;
+  }
+  header i {
+    width: 29px;
+    height: 29px;
+  }
+}
+@media (max-width: 370px) {
+  header nav a:first-child {
+    display: none;
+  }
+}
+
 a {
   font-size: 14px;
   text-decoration: none;
@@ -209,6 +242,15 @@ h2 {
 .note a {
   display: inline-block;
   margin-top: 13px;
+}
+#presets button {
+  padding: 1px 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mint);
+  background: #172a32;
+  border: 1px solid #255253;
+  border-radius: 5px;
 }
 footer {
   padding: 21px 0 28px;

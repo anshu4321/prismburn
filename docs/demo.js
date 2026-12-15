@@ -86,6 +86,7 @@ function schedule() {
 }
 function setMode(lit) {
   lighting = lit;
+  byId('presets').hidden = artwork !== sample;
   byId('lit').setAttribute('aria-pressed', String(lit));
   byId('flat').setAttribute('aria-pressed', String(!lit));
   sector.disabled = tilt.disabled = !lit;
@@ -97,6 +98,22 @@ function setMode(lit) {
 for (const slider of controls) slider.oninput = schedule;
 byId('lit').onclick = () => setMode(true);
 byId('flat').onclick = () => setMode(false);
+function showSector(degrees) {
+  sector.value = degrees;
+  tilt.value = tilt.defaultValue;
+  rotate.value = rotate.defaultValue;
+  setMode(true);
+}
+for (const button of document.querySelectorAll('[data-sector]')) {
+  button.onclick = () => showSector(button.dataset.sector);
+}
+// Each image in the README opens the same example at its illustrated setting.
+const settings = new URLSearchParams(location.search);
+if (settings.get('view') === 'artwork') setMode(false);
+else if (settings.has('sector')) {
+  const angle = Number(settings.get('sector'));
+  if (Number.isFinite(angle) && Math.abs(angle) <= 180) showSector(angle);
+}
 function drag(event) {
   const box = canvas.getBoundingClientRect();
   const x = event.clientX - box.left - box.width / 2,

@@ -169,9 +169,9 @@ def perform(action, name, *, skip_readback=None):
 
 def choose():
     choices = []
-    print("Holodisx   /   Simulated images\n")
+    print("PrismBurn   /   Simulated images\n")
     if not RUNS.is_dir():
-        raise ValueError("Build an image in Holodisx first.")
+        raise ValueError("Build an image in PrismBurn first.")
     for p in sorted(RUNS.iterdir()):
         if not VALID_ID.fullmatch(p.name) or p.is_symlink() or not (p / "manifest.json").exists():
             continue

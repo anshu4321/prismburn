@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 246" width="1280" height="246" role="img" aria-labelledby="title desc">
+  <title id="title">PrismBurn</title>
+  <desc id="desc">A beam splits into colours across the spiral tracks of a Blu-ray disc.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".3">
+      <stop stop-color="#070c16"/><stop offset="1" stop-color="#101a30"/>
+    </linearGradient>
+    <linearGradient id="foil" x1=".02" y1=".25" x2=".95" y2=".8">
+      <stop stop-color="#7784d4"/><stop offset=".12" stop-color="#bcefff"/><stop offset=".25" stop-color="#414d7a"/><stop offset=".62" stop-color="#475082"/><stop offset=".87" stop-color="#ebcdff"/><stop offset="1" stop-color="#7784d4"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#d6ffff"/><stop offset=".45" stop-color="#94f6ee"/><stop offset="1" stop-color="#96baff"/></linearGradient>
+    <linearGradient id="facet" x2=".7" y2="1"><stop stop-color="#9afaff" stop-opacity=".44"/><stop offset=".58" stop-color="#c8e2ff" stop-opacity=".04"/><stop offset="1" stop-color="#bb9cf9" stop-opacity=".5"/></linearGradient>
+    <radialGradient id="shine"><stop stop-color="#98ecff" stop-opacity=".26"/><stop offset="1" stop-color="#3f64cf" stop-opacity="0"/></radialGradient>
+    <g id="tracks" fill="none" stroke="url(#foil)">
+      <circle r="169"/><circle r="177"/><circle r="185"/><circle r="193"/><circle r="201"/><circle r="209"/><circle r="217"/><circle r="225"/><circle r="233"/><circle r="241"/><circle r="249"/><circle r="257"/>
+    </g>
+  </defs>
+  <rect width="1280" height="246" fill="url(#bg)"/>
+  <circle cx="1070" cy="123" r="420" fill="url(#shine)"/>
+  <g transform="translate(1056 123)" fill="none" stroke="url(#foil)">
+    <circle r="276" stroke-width="2.5"/><circle r="269"/><circle r="264" opacity=".45"/>
+    <use href="#tracks" opacity=".39"/><use href="#tracks" transform="scale(.988)" opacity=".21"/>
+    <use href="#tracks" transform="scale(.61)" opacity=".42"/><use href="#tracks" transform="scale(.6)" opacity=".25"/>
+    <circle r="91" stroke-width="2"/><circle r="86" opacity=".5"/><circle r="73"/>
+    <circle r="42" stroke-width="4"/><circle r="37" fill="#0b101e"/>
+    <circle r="284" stroke-dasharray="1.6 8.32" stroke-width="9" opacity=".58"/>
+  </g>
+  <g stroke-linecap="round" fill="none">
+    <path d="M587 123H788L857 113" stroke="#8ae9ff" stroke-width="16" opacity=".08"/>
+    <path d="M587 123H788L857 113" stroke="#f5ffff" stroke-width="3"/>
+    <g stroke-width="6">
+      <path d="M850 112L1290 -57" stroke="#ff867e"/>
+      <path d="M852 114L1290 -4" stroke="#ffbb73"/>
+      <path d="M854 116L1290 53" stroke="#ffe9a3"/>
+      <path d="M856 118L1290 110" stroke="#7dfacc"/>
+      <path d="M858 120L1290 168" stroke="#65e5ff"/>
+      <path d="M860 122L1290 225" stroke="#87a5ff"/>
+      <path d="M862 124L1290 282" stroke="#d1a4ff"/>
+    </g>
+    <path d="M735 209L824 37L915 209Z" fill="url(#facet)" stroke="#e6f3ff" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M824 37L812 176L735 209M812 176L915 209" stroke="#c6ceff" stroke-width="1.4" opacity=".6"/>
+  </g>
+  <text x="57" y="136" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700" font-size="103" letter-spacing="-5" fill="#f6f9ff">Prism<tspan fill="url(#word)">Burn</tspan></text>
+  <text x="62" y="187" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="28" letter-spacing="0.1" fill="#c0d0e7">Diffraction art on Blu-ray</text>
+</svg>

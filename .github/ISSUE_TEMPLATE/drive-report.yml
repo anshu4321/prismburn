@@ -1,0 +1,59 @@
+name: Drive and media report
+description: Share what happened on one writer and one pack of BD-Rs.
+title: "[Drive report] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A failure is useful too. Please remove personal paths, serial numbers and photo location data. Keep raw disc images local.
+  - type: input
+    id: system
+    attributes:
+      label: PrismBurn and macOS versions
+      placeholder: "PrismBurn v0.2, macOS version"
+  - type: input
+    id: drive
+    attributes:
+      label: Writer model and firmware
+      description: Include the USB enclosure if you know it.
+      placeholder: "HL-DT-ST BU40N 1.05"
+    validations:
+      required: true
+  - type: input
+    id: pack
+    attributes:
+      label: Disc pack
+      description: Brand, capacity and media code if available.
+    validations:
+      required: true
+  - type: dropdown
+    id: job
+    attributes:
+      label: Job
+      options:
+        - First Light rings
+        - Spiral reference
+        - Artwork with a measured profile
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Recording and readback
+      options:
+        - No write attempted
+        - Write failed before finalization
+        - Finalized, readback passed
+        - Finalized, readback skipped
+        - Finalized, readback failed
+        - Unknown
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What did you see?
+      description: Include the lighting angle, visible colours or alignment, and any error or failed sector. An optional photo or short clip helps.
+    validations:
+      required: true

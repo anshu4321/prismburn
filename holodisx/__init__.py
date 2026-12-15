@@ -1,4 +1,4 @@
-"""Holodisx · local single-layer BD-R diffraction studio."""
+"""PrismBurn · local single-layer BD-R diffraction studio."""
 
 import sys
 from pathlib import Path

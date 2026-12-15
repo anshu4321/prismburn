@@ -1,4 +1,4 @@
-# How the Holodisx harness works
+# How the PrismBurn harness works
 
 The harness is the software that takes a drawing through calibration, encoding, recording and optional readback. The physical setup is a Mac, a stock USB Blu-ray writer, blank discs from one pack, a phone camera and a small white light.
 

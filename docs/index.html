@@ -3,21 +3,31 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Holodisx · Blu-ray light simulator</title>
+    <title>PrismBurn · Blu-ray light simulator</title>
     <meta
       name="description"
       content="Explore diffraction art on a Blu-ray disc. Move a virtual white light across Twin Signals or try your own picture."
     />
-    <meta property="og:image" content="https://anshu4321.github.io/holodisx/daft-punk-led.png" />
-    <link rel="icon" href="data:," />
+    <meta property="og:image" content="https://anshu4321.github.io/prismburn/daft-punk-led.png" />
+    <meta property="og:title" content="PrismBurn · See how a Blu-ray disc catches the light" />
+    <meta
+      property="og:description"
+      content="Drag the light over the disc, or load your own image. The Mac studio turns a design into a physical BD-R."
+    />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="demo.css" />
     <script defer src="optics.js"></script>
     <script defer src="demo.js"></script>
   </head>
   <body>
     <header>
-      <strong><i></i>Holodisx</strong>
-      <a href="https://github.com/anshu4321/holodisx">View on GitHub ↗</a>
+      <strong><i aria-hidden="true"></i>PrismBurn</strong>
+      <nav aria-label="Project links">
+        <a href="https://github.com/anshu4321/prismburn">GitHub ↗</a>
+        <a class="studio" href="https://github.com/anshu4321/prismburn/releases/latest"
+          >Mac source ↗</a
+        >
+      </nav>
     </header>
     <main>
       <section class="viewer" aria-label="Interactive simulation">
@@ -59,17 +69,21 @@
           <h2>Why does it change colour?</h2>
           <p>
             Tiny repeating marks on the disc send different colours toward you as the light moves.
-            Try 0° for the helmets, then 90° for the pyramid and lettering.
+            <span id="presets"
+              >Try <button type="button" data-sector="0">0°</button> for the helmets, then
+              <button type="button" data-sector="90">90°</button> for the pyramid and
+              lettering.</span
+            >
           </p>
-          <a href="https://github.com/anshu4321/holodisx#how-it-works"
-            >How to make a real disc ↗</a
+          <a href="https://github.com/anshu4321/prismburn#make-a-disc"
+            >Make a real disc with the Mac studio ↗</a
           >
         </div>
       </section>
     </main>
     <footer>
       Optical estimate · Nominal spiral · Head-on view
-      <span>Holodisx v0.1 &nbsp; / &nbsp; RayInk</span>
+      <span>PrismBurn v0.2 &nbsp; / &nbsp; RayInk</span>
     </footer>
   </body>
 </html>

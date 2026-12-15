@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" fill="none" role="img" aria-label="PrismBurn">
+  <circle cx="36" cy="36" r="35" fill="#0a101b" stroke="#364962" stroke-width="1.5"/>
+  <g stroke-width="4" stroke-linecap="round">
+    <path d="M8 39H26L40 34" stroke="#f3f9ff"/>
+    <path d="M40 34L62 24" stroke="#ff9b85"/>
+    <path d="M40 34L64 32" stroke="#ffdb84"/>
+    <path d="M40 34L63 40" stroke="#6af6dc"/>
+    <path d="M40 34L59 48" stroke="#8c9bff"/>
+  </g>
+  <path d="M16 54L35 16L54 54Z" stroke="#f1f7ff" stroke-width="4" stroke-linejoin="round" fill="#b3dbff" fill-opacity=".14"/>
+</svg>

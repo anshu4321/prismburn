@@ -49,6 +49,7 @@ FILES = {
     "app.js": WEB / "app.js",
     "scan.js": WEB / "scan.js",
     "studio.css": WEB / "studio.css",
+    "mark.svg": ROOT / "docs" / "mark.svg",
     "koi.png": KOI,
     "daft-punk.png": TWIN_SIGNALS,
     "optics.js": ROOT / "docs" / "optics.js",
@@ -340,7 +341,7 @@ class Handler(BaseHTTPRequestHandler):
             not post
             or (
                 (not origin or origin == f"http://{host}")
-                and self.headers.get("X-Holodisx") == "studio"
+                and self.headers.get("X-PrismBurn") == "studio"
                 and self.headers.get_content_type() == "application/json"
             )
         )
@@ -413,7 +414,7 @@ def main():
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
         url = f"http://127.0.0.1:{server.server_port}/"
         print(
-            f"Holodisx is running at {url}\nKeep this window open. Press Control-C to stop the studio.",
+            f"PrismBurn is running at {url}\nKeep this window open. Press Control-C to stop the studio.",
             flush=True,
         )
         if args.open:

@@ -1,88 +1,128 @@
-# Holodisx
-
-Make colour artwork on the data side of a Blu-ray disc with a Mac, a standard writer and a blank BD-R.
-
-**[Try the light simulator](https://anshu4321.github.io/holodisx/)** · [Get the Mac source](https://github.com/anshu4321/holodisx/releases/latest) · [Read the harness guide](docs/harness.md)
-
 <p align="center">
-  <a href="docs/daft-punk.png"><img src="docs/daft-punk.png" width="46%" alt="Twin Signals, Daft Punk fan artwork with silver and gold helmets, a pyramid and lettering"></a>
-  <a href="https://anshu4321.github.io/holodisx/"><img src="docs/daft-punk-led.png" width="46%" alt="Simulation of a single LED lighting the two helmets on the Blu-ray disc"></a>
+  <a href="https://anshu4321.github.io/prismburn/"><img src="docs/prismburn.svg" width="100%" alt="PrismBurn · Diffraction art on Blu-ray"></a>
 </p>
 
-*Twin Signals · Daft Punk fan artwork. Left, the source image for our fourth disc. Right, a simulation under one white LED. [See the reconstruction from the encoded data](docs/daft-punk-reconstruction.png).*
+<p align="center">
+  <strong>Turn a picture into a pattern of light on a real Blu-ray disc.</strong><br>
+  <a href="https://anshu4321.github.io/prismburn/"><strong>Try the simulator</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/anshu4321/prismburn/releases/latest"><strong>Get the Mac source</strong></a> &nbsp; · &nbsp;
+  <a href="#make-a-disc">Make a disc</a> &nbsp; · &nbsp;
+  <a href="docs/harness.md">Explore the harness</a>
+</p>
 
-Try this in the simulator. Set **Bright sector** to **0°** and the helmets light up. Move it to **90°** and the pyramid and lettering come into view. You can also choose your own picture. The browser processes it locally.
+<p align="center">
+  <a href="https://anshu4321.github.io/prismburn/?view=artwork"><img src="docs/daft-punk.png" width="32%" alt="Original Twin Signals artwork with both helmets, pyramid and lettering"></a>
+  <a href="https://anshu4321.github.io/prismburn/?sector=0"><img src="docs/daft-punk-led.png" width="32%" alt="Simulated horizontal bright sectors reveal both helmets"></a>
+  <a href="https://anshu4321.github.io/prismburn/?sector=90"><img src="docs/daft-punk-90.png" width="32%" alt="Simulated vertical bright sectors reveal the pyramid and lettering"></a>
+</p>
+
+<p align="center">
+  <a href="https://anshu4321.github.io/prismburn/?view=artwork">Original artwork</a> &nbsp; → &nbsp;
+  <a href="https://anshu4321.github.io/prismburn/?sector=0">0° · Helmets</a> &nbsp; → &nbsp;
+  <a href="https://anshu4321.github.io/prismburn/?sector=90">90° · Pyramid</a>
+</p>
+
+**Click any image, then drag around the disc.** The two light views simulate the same still design, *Twin Signals*, under a white LED. The bright regions rotate with the light. The artwork stays put.
+
+PrismBurn is an experimental Mac studio for making colour prints on the **data side** of a blank 25 GB BD-R. It uses a standard Blu-ray writer. The browser demo lets you try the optics on your own image without installing anything.
+
+| I want to… | Start here |
+| --- | --- |
+| See my picture under a moving light | [Browser simulator](https://anshu4321.github.io/prismburn/) · Images stay in your browser |
+| Prepare and check a disc image without a writer | [Mac studio](#try-the-mac-studio-without-a-drive) · Build from source |
+| Calibrate a pack and write a real disc | [First burn](#make-a-disc) · Mac, writer, phone camera and fresh BD-Rs |
+| See what actually worked on the bench | [Five recorded attempts](#what-we-tested) · Includes a failed write |
+
+## What makes PrismBurn different?
+
+You can follow one picture all the way from the input pixels to the bytes on a disc. For *Twin Signals*, compare the [original PNG](docs/daft-punk.png), [reconstruction from encoded sectors](docs/daft-punk-reconstruction.png) and [recording result](docs/results.json). The drive finalized that disc. We skipped its optional byte comparison, so its status is **finalized**.
+
+- **Measure your own pack.** An eight-band test checks colour first. A second, half-bright disc reveals how far the spiral drifts. Fit a phone photo and save the geometry for the pack.
+- **Inspect the result before spending a disc.** Reconstruct the design from the generated data. The verifier also samples every 64th cluster across 16 simulated drive models.
+- **Keep the evidence.** Each job has a manifest, image checksum and simulation report. Choose a byte comparison at burn time or verify later. A photo under a moving light tells you how closely the visible picture matches the design.
+
+### PrismBurn, RayInk and HoloDisc
+
+| Project | Where it fits |
+| --- | --- |
+| **PrismBurn** | Our Mac workflow for still colour art on 25 GB BD-R. It connects the browser preview, photo calibration, encoding, native recording and per-disc results. |
+| **[RayInk](https://github.com/r-value/RayInk/tree/2f34ebaf55f4d44586e92fae83122f74637ac027)** | The open-source engine we bundle. Its CPU encoder calculates the data patterns and its verifier models the recorded marks. |
+| **[HoloDisc](https://github.com/blosmo/holodisc)** | Cosmo Scharf’s separate project. Explore it for [multi-view 3D, DVD support and queued printing](https://github.com/blosmo/holodisc#readme). |
+
+PrismBurn and HoloDisc are independent projects. PrismBurn v0.2 records one still image per disc. Changing which parts catch the light is different from encoding separate perspectives for each eye.
 
 ## How it works
 
-Think of the rainbow you see when you tilt a shiny disc. Holodisx uses that effect to draw a picture. The writer records tiny marks along a spiral. When those marks repeat at particular spacings, they act like a diffraction grating, sending different colours of white light in different directions.
+Think of the rainbow you see when you tilt a shiny disc. The spacing of tiny marks along the spiral determines which colours reach your eye. This is **diffraction**.
 
-1. **Decide where each detail goes.** Holodisx fits the image between the central hub and the rim. A photograph of a test disc helps map each part of the image to a position along the spiral.
-2. **Turn colours into data.** The drive transforms incoming bytes before it writes them. [RayInk](https://github.com/r-value/RayInk/tree/2f34ebaf55f4d44586e92fae83122f74637ac027) works backwards from the desired marks to choose bytes that produce the right repeating patterns. Small areas of red, green, blue and dark patterns mix into the colours of the picture.
-3. **Simulate the recording.** The software reads the generated bytes back through a model of the drive. It reconstructs the design and checks whether variations in the drive’s encoding decisions could change the pattern.
-4. **Write the disc.** A separate Mac recorder writes the image starting at the first user sector and finalizes the disc. It can then read every written sector and compare it with the image on your Mac.
-5. **Reveal the picture.** Look straight at the recording side under a small white LED. The spiral changes direction around the disc, so a single light typically reveals two opposite regions. Move the light to see the rest.
+1. **Place the image.** Map it onto the spiral between the hub and the rim. The calibration photo tells us where the recorded details will land.
+2. **Choose the bytes.** The drive transforms every byte before writing. RayInk works backwards to find input data that produces the desired repeating marks. Tiny patches of red, green, blue and dark patterns mix into the picture.
+3. **Simulate and write.** Check the design reconstructed from the raw data. After your confirmation, a separate recorder writes from the first user sector and closes the disc.
+4. **Move the light.** The track curves around the disc. At a given angle, two opposite regions tend to direct light toward you. Sweep the light to see the rest.
 
-The result is a still picture whose appearance changes with the light. The disc holds raw artwork data without a mountable filesystem. It will not play music or video.
+[Follow a real job through the code](docs/harness.md#what-happens-between-the-picture-and-the-disc) · [Inspect the example’s recording data](docs/harness.md#a-worked-example)
 
 ## Try the Mac studio without a drive
 
-The [browser simulator](https://anshu4321.github.io/holodisx/) needs no installation. For the desktop workflow, install the Apple command line tools, [uv](https://docs.astral.sh/uv/) and [Rust with Cargo](https://rustup.rs/). Setup uses Python 3.12 and builds the native components from source. Node is optional for the camera sampling test.
+Install the Apple command line tools, [uv](https://docs.astral.sh/uv/) and [Rust with Cargo](https://rustup.rs/). Setup uses Python 3.12, compiles the native components and runs the tests. Node is optional for the camera sampling test.
 
 ```sh
-git clone https://github.com/anshu4321/holodisx.git
-cd holodisx
+git clone https://github.com/anshu4321/prismburn.git
+cd prismburn
 ./Setup.command
-./Holodisx.command
+./PrismBurn.command
 ```
 
-Keep Terminal open. The studio runs on your Mac at a local address. Start with **Daft Punk · Twin Signals**, pick another study or import a PNG, JPEG or WebP. Switch between **Layout** and **LED view**. Choose **Optical proof** to see a predicted colour sheet. Only the selected still of a study is encoded.
+Keep Terminal open. The studio runs locally on your Mac. Start with **Daft Punk · Twin Signals** or import a PNG, JPEG or WebP. Switch between **Layout** and **LED view**. Use **Optical proof** for a predicted colour sheet.
 
-To try the complete encoding and simulation path, open **Calibration → Build ring test**, then inspect the reconstruction under **Disc images**. Allow 4.3 GB free for this test or 27.1 GB per full image. Building an image does not touch the writer.
+<details>
+<summary><strong>See the Mac studio and run a practice job</strong></summary>
 
-## What you need for a real disc
+![The Mac studio with Twin Signals, layout controls and calibration tools](docs/studio.png)
 
-| Part | Our setup |
+Open **Calibration → Build ring test**, then inspect the reconstruction under **Disc images**. This tests encoding and simulation without touching the writer. Allow **4.3 GB** free for this test or **27.1 GB** per full image.
+
+</details>
+
+## Make a disc
+
+| Part | What to use |
 | --- | --- |
-| Computer | Mac with the local studio and recorder |
-| Writer | [Verbatim 43888](https://www.verbatim-europe.com/en/product/43888) was our target. Our drive reported HL-DT-ST BU40N firmware 1.05. |
-| Media | Fresh, unformatted 25 GB single-layer BD-Rs in sequential mode from one pack. [Verbatim DataLife 43838](https://www.verbatim-europe.com/en/product/43838?country=IN) is the reference pack. The recorder checks the layout, not the retail SKU. |
-| Calibration and viewing | Phone camera, contrasting background and a small white LED |
+| Writer | A USB Blu-ray writer. We targeted the [Verbatim 43888](https://www.verbatim-europe.com/en/product/43888). Our drive identified itself as HL-DT-ST BU40N with firmware 1.05. |
+| Media | Fresh, unformatted, single-layer 25 GB BD-Rs in sequential mode from one pack. [Verbatim DataLife 43838](https://www.verbatim-europe.com/en/product/43838?country=IN) is the reference pack. The recorder checks the layout. |
+| Calibration and viewing | A phone camera, a contrasting background and a small white LED |
 
-**Experimental recording.** Budget at least three blank discs for the full workflow. Each attempt consumes a write-once disc, including the partial ring test. A poor fit may require extra references.
+> [!IMPORTANT]
+> Plan for at least three write-once discs. Even the small test consumes a blank. Each disc contains raw artwork data without a mountable filesystem. If Finder offers to initialize it, choose **Ignore**.
 
-### First burn
+1. **First Light.** Build the ring test, insert a blank and click **Check writer**. Open **Burn.command** and select **First light**. The recorder checks the image checksum and blank media.
+2. **Choose readback.** At `Read back the disc after writing? [Y/n]`, press Return for a full comparison or enter `n` to skip it. Check the writer name and size. Only the separate `BURN` confirmation starts the write. Keep the Mac powered and connected through finalization and any readback.
+3. **Look for colour.** View the data side head-on under a small light about 37° from perpendicular. Rotate the disc slowly and look for [eight bands](docs/first-light.png) near the hub.
+4. **Measure the spiral.** Choose **Build reference** and burn a second disc. Photograph it head-on, select its job, then choose **Measure photo**. Mark three rim points and choose **Fit spiral**. A coarse fit needs another reference.
+5. **Print your design.** Save a measured profile, choose the artwork and click **Build disc image**. Inspect the simulation before opening **Burn.command** with a fresh disc.
 
-1. Build the ring test. Plug in the writer, insert a fresh disc and choose **Ignore** if Finder prompts you. Click **Check writer**.
-2. Open **Burn.command** and select **First light**. The recorder checks the simulated image’s SHA-256 and the blank media.
-3. **Readback is optional.** At `Read back the disc after writing? [Y/n]`, press Return to compare every sector or type `n` to skip the comparison for this disc. We recommend readback for the first test. You can [verify a finalized disc later](docs/harness.md#choosing-readback) if you keep its full job folder.
-4. Check the writer and image size. Type the separate `BURN` phrase to start, or press Return there to cancel. Keep the Mac powered and the drive connected through finalization and any selected readback.
-5. Look for [eight colour bands](docs/first-light.png) under a small light about 37° from perpendicular. Finder may say the disc is unreadable. Leave it uninitialized.
-
-### Calibrate and print
-
-Use **Build reference** for a second disc. Photograph the full data side head-on, choose the same reference job, then select **Measure photo** and mark three points on the rim. Use **Fit spiral** and inspect the trace. A coarse result needs a new reference. Save a measured profile for the pack, choose your picture, click **Build disc image** and check the simulation before opening **Burn.command** with a fresh blank.
-
-The [harness guide](docs/harness.md) covers the fit, raw sector layout, optional readback flags, later verification and troubleshooting. The studio can check the writer and prepare images. Only the separate terminal recorder can start a write.
+[Photo guide](docs/harness.md#why-photograph-a-second-disc) · [Verify a disc later](docs/harness.md#choosing-readback) · [Troubleshooting](docs/harness.md#troubleshooting)
 
 ## What we tested
 
-| Disc | Recording result | Byte comparison |
+These are the first five attempts on one BU40N. They show why we track finalization, readback and optical appearance separately.
+
+| Job | Write | Byte comparison |
 | --- | --- | --- |
-| First Light colour rings | Finalized | Passed |
+| First Light · colour rings | Finalized | Passed |
 | Full spiral reference | Finalized | Passed |
 | First artwork | Finalized | Skipped |
 | Daft Punk · Twin Signals | Finalized | Skipped |
-| Third artwork | Write failed before finalization | Unavailable |
+| Third artwork | Failed before finalization | Unavailable |
 
-These [five outcomes](docs/results.json) come from one drive. The Daft Punk example used an experimental coarse fit. Its previews are simulations. A successful byte comparison confirms the data, while a photograph under the right light is how we evaluate the picture.
+The [recording summary](docs/results.json) includes the image hashes for the verified jobs and the first failed sector of the interrupted write. The artwork views above are simulations. The *Twin Signals* experiment used a coarse fit. The studio now requires a measured profile for artwork.
 
-If you try a different writer or disc pack, [share a report](https://github.com/anshu4321/holodisx/issues). Include the drive model, firmware, media, calibration stage, finalization and readback results. A short clip under a moving light helps too.
+**Tried a different writer or pack?** [Share a drive report](https://github.com/anshu4321/prismburn/issues/new?template=drive-report.yml). A failed attempt is useful too.
 
-## Development and credits
+## Contributing and credits
 
-Run `make test` for the simulated writer, calibration and encoder tests. To serve only the browser simulator, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open [localhost](http://127.0.0.1:8000/).
+See the [contributor guide](CONTRIBUTING.md) for the project map, offline tests and a local preview server. PrismBurn was previously called Holodisx. Existing jobs and profiles still work.
 
-Holodisx provides the studio, optical preview, reference patterns, photo fitting, native Mac recorder and test harness. The [Holodisx code](LICENSE) uses the MIT license. The bundled [RayInk CPU encoder](vendor/rayink/UPSTREAM) carries its own [MIT notice](vendor/rayink/LICENSE). The studio also accepts matching [DiscImageStudio](https://github.com/JiaFeiMiao-K-Cat/DiscImageStudio) calibration presets.
+[PrismBurn code](LICENSE) · MIT. The bundled [RayInk source](vendor/rayink/UPSTREAM) carries its own [MIT notice](vendor/rayink/LICENSE). The studio can import matching [DiscImageStudio](https://github.com/JiaFeiMiao-K-Cat/DiscImageStudio) calibration presets.
 
-The example images are separate from the code license. *Twin Signals* is unofficial Daft Punk fan artwork made with ImageGen for this experiment. No affiliation or endorsement is implied.
+The artwork is separate from the code license. *Twin Signals* is unofficial Daft Punk fan artwork made with ImageGen for this experiment. No affiliation or endorsement is implied.

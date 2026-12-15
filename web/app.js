@@ -55,7 +55,7 @@ async function request(endpoint, data) {
     data
       ? {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Holodisx': 'studio' },
+          headers: { 'Content-Type': 'application/json', 'X-PrismBurn': 'studio' },
           body: JSON.stringify(data),
         }
       : {},
@@ -523,7 +523,7 @@ async function refresh() {
       render();
     }
   } catch (e) {
-    notice('Studio disconnected. Reopen Holodisx.command to reconnect.');
+    notice('Studio disconnected. Reopen PrismBurn.command to reconnect.');
   }
 }
 function encode(d) {
@@ -613,7 +613,7 @@ $('profileFile').onchange = async (e) => {
 };
 $('export').onclick = () => {
   const link = document.createElement('a');
-  link.download = 'holodisx-spiral.json';
+  link.download = 'prismburn-spiral.json';
   link.href = URL.createObjectURL(
     new Blob([JSON.stringify(state.profile, null, 2)], { type: 'application/json' }),
   );

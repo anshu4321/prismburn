@@ -1,4 +1,4 @@
-"""Estimate a BD-R spiral from a photographed Holodisx half-disc target.
+"""Estimate a BD-R spiral from a photographed PrismBurn half-disc target.
 
 Each radius has one bright half. Its first Fourier harmonic gives a full-turn
 orientation, with one nuisance rotation common to the entire photograph.

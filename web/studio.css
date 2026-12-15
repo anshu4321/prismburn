@@ -89,13 +89,9 @@ header {
   letter-spacing: -1.2px;
 }
 .mark {
-  width: 30px;
+  width: 34px;
   aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    repeating-radial-gradient(circle, #fff3 0 1px, transparent 1px 3px),
-    conic-gradient(#83e6ff, #8797fe, #e696f9, #fed697, #65e8fc, #83e6ff);
-  mask: radial-gradient(circle, transparent 0 21%, black 23%);
+  background: url('mark.svg') center / contain no-repeat;
 }
 nav {
   display: flex;
