@@ -1,0 +1,59 @@
+{
+  "scope": "Summary of local recording receipts. Optical alignment is assessed separately.",
+  "results": [
+    {
+      "attempt": 1,
+      "job": "First light",
+      "drive": "HL-DT-STBD-RE BU40N 1.05",
+      "requestedSectors": 1110816,
+      "imageSha256": "97ec212c58afab72105565800e6bf3808a6f1b22a940118a05c84c94900befe5",
+      "bytes": 2274951168,
+      "simulatedClusters": 34713,
+      "variantSamples": 543,
+      "chainBreaks": 0,
+      "maxVariantDifferences": 0,
+      "readback": "passed"
+    },
+    {
+      "attempt": 2,
+      "job": "Spiral reference",
+      "drive": "HL-DT-STBD-RE BU40N 1.05",
+      "requestedSectors": 12219392,
+      "imageSha256": "5611994a7e6b11629733afa43745865b46e2ca577ac1a7f83f7bd6046e9e7525",
+      "bytes": 25025314816,
+      "simulatedClusters": 381856,
+      "variantSamples": 5967,
+      "chainBreaks": 0,
+      "maxVariantDifferences": 0,
+      "readback": "passed"
+    },
+    {
+      "attempt": 3,
+      "job": "Artwork 1",
+      "drive": "HL-DT-STBD-RE BU40N 1.05",
+      "requestedSectors": 12219392,
+      "write": "finalized",
+      "readback": "skipped"
+    },
+    {
+      "attempt": 4,
+      "job": "Daft Punk · Twin Signals",
+      "imageSha256": "bfe358c76061abe8b5228c67318af1f86c3e31c1eb63f07b766d2cb2b92bdc27",
+      "sourceSha256": "02999c7925a2dc5cda4a4f5cf73a033b63e54a92d105c18f1d7a4a7d77d9078f",
+      "calibrationStage": "coarse",
+      "drive": "HL-DT-STBD-RE BU40N 1.05",
+      "requestedSectors": 12219392,
+      "write": "finalized",
+      "readback": "skipped"
+    },
+    {
+      "attempt": 5,
+      "job": "Artwork 3",
+      "drive": "HL-DT-STBD-RE BU40N 1.05",
+      "requestedSectors": 12219392,
+      "write": "Write failed before finalization",
+      "firstFailedLba": 11531616,
+      "readback": "not performed"
+    }
+  ]
+}

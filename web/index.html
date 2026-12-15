@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Holodisx · Blu-ray studio</title>
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="icon" href="data:," />
+    <script defer src="studies.js"></script>
+    <script defer src="scan.js"></script>
+    <script defer src="optics.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wordmark"><i class="mark"></i>Holodisx</div>
+      <nav aria-label="Workspace">
+        <button data-page="studio" aria-current="page">Artwork</button>
+        <button data-page="calibrate">Calibration</button>
+        <button data-page="library">Disc images <span id="jobsCount"></span></button>
+      </nav>
+      <button id="device" title="Check the connected optical drive">
+        <i class="dot"></i><span id="driveText">Check writer</span><i data-icon="refresh"></i>
+      </button>
+    </header>
+    <main>
+      <section id="studio">
+        <div class="workbench">
+          <div class="stage">
+            <div class="stagebar">
+              <div class="switch" aria-label="View">
+                <button id="all" aria-pressed="true"><i data-icon="disc"></i>Layout</button>
+                <button id="light" aria-pressed="false"><i data-icon="sun"></i>LED view</button>
+              </div>
+              <div class="tools">
+                <button
+                  id="guides"
+                  aria-pressed="false"
+                  title="Show recording limits"
+                  aria-label="Show recording limits"
+                >
+                  <i data-icon="focus"></i>
+                </button>
+                <button id="large" title="Enlarge preview" aria-label="Enlarge preview">
+                  <i data-icon="expand"></i>
+                </button>
+              </div>
+            </div>
+            <div class="viewport">
+              <canvas
+                id="disc"
+                width="1600"
+                height="1600"
+                aria-label="Disc layout from the data side"
+              ></canvas>
+            </div>
+            <div class="stagefoot">
+              <span id="viewCaption">DATA SIDE &nbsp; / &nbsp; 120 MM</span>
+              <button id="proof"><i data-icon="chart"></i>Optical proof<i data-icon="arrow"></i></button>
+            </div>
+          </div>
+          <aside>
+            <div class="caption">Artwork</div>
+            <h1 id="title">Daft Punk · Twin Signals</h1>
+            <div class="thumbs" id="designs">
+              <button data-design="5" title="Daft Punk · Twin Signals" aria-label="Daft Punk · Twin Signals" aria-pressed="true">
+                <img id="twin" src="daft-punk.png" alt="" />
+              </button>
+              <button data-design="0" title="After the Rain" aria-label="After the Rain" aria-pressed="false">
+                <img id="koi" src="koi.png" alt="" />
+              </button>
+              <button data-design="1" title="Saturn" aria-label="Saturn"><canvas></canvas></button>
+              <button data-design="2" title="Torus knot" aria-label="Torus knot"><canvas></canvas></button>
+              <button data-design="3" title="Iris" aria-label="Iris"><canvas></canvas></button>
+              <button id="add" title="Import artwork" aria-label="Import artwork">
+                <i data-icon="plus"></i>
+              </button>
+            </div>
+            <input type="file" accept="image/png,image/jpeg,image/webp" id="upload" hidden />
+            <div class="settings">
+              <div class="row">
+                <h3>Placement</h3>
+                <button id="reset" class="link">Reset</button>
+              </div>
+              <label for="scale">Scale <output id="scaleVal"></output></label>
+              <input type="range" id="scale" min="50" max="150" value="100" step=".1" />
+              <label for="rotate">Rotation <output id="rotateVal"></output></label>
+              <input type="range" id="rotate" min="-180" max="180" value="0" />
+              <div id="stepWrap" hidden>
+                <label for="step">Study view <output id="stepVal"></output></label>
+                <input type="range" id="step" min="1" max="8" value="4" />
+              </div>
+              <div id="lampWrap" hidden>
+                <label for="lamp">Bright sector <output id="lampVal"></output></label>
+                <input type="range" id="lamp" min="-180" max="180" value="0" />
+                <label for="tilt">LED angle <output id="tiltVal"></output></label>
+                <input type="range" id="tilt" min="25" max="60" value="37" />
+                <p>Colour estimate with a white LED. The optical proof uses the design angle of 37°.</p>
+              </div>
+            </div>
+            <div class="settings media">
+              <div class="row">
+                <h3>Disc setup</h3>
+                <span class="muted">BD-R &nbsp;·&nbsp; 25 GB</span>
+              </div>
+              <button class="row entry" data-page="calibrate">
+                <span><i data-icon="spiral"></i><span id="profileText">Set up calibration</span></span
+                ><i data-icon="right"></i>
+              </button>
+            </div>
+            <div class="bottom">
+              <button id="build" class="primary" disabled>Build disc image <i data-icon="arrow"></i></button>
+              <p id="buildHint">A measured spiral profile is required for artwork.</p>
+            </div>
+          </aside>
+        </div>
+        <div class="first">
+          <div class="rings"></div>
+          <div>
+            <b>First burn</b>
+            <p id="intro">Start with eight colour bands on one blank disc.</p>
+          </div>
+          <button class="outline" data-page="calibrate">Open calibration <i data-icon="right"></i></button>
+        </div>
+      </section>
+
+      <section id="calibrate" hidden class="innerPage">
+        <div class="pagehead">
+          <div>
+            <div class="caption">Verbatim 43888 &nbsp; / &nbsp; 25 GB BD-R</div>
+            <h1>Calibrate the spindle</h1>
+            <p>Use fresh discs from the same pack for each step. Every test finalizes one disc.</p>
+          </div>
+          <button id="import" class="outline"><i data-icon="upload"></i>Import profile</button>
+          <input type="file" accept=".json,application/json" id="profileFile" hidden />
+        </div>
+        <div class="steps">
+          <section>
+            <div class="sample"><div class="example colors"></div></div>
+            <div class="caption">01 &nbsp; / &nbsp; 2.27 GB</div>
+            <h2>First light</h2>
+            <p>
+              Check that the writer produces colour. Look straight at the data side with a small white LED
+              about 37° from perpendicular. Rotate slowly.
+            </p>
+            <div
+              class="palette"
+              aria-label="Red, green, blue, dark, cyan, magenta, yellow and white from the inside out"
+            ></div>
+            <p>
+              From the centre out, look for red, green, blue, a dark gap, cyan, magenta, yellow and white.
+            </p>
+            <button id="ringsAction" class="outline">Build ring test</button>
+          </section>
+          <section>
+            <div class="sample"><div class="example half"></div></div>
+            <div class="caption">02 &nbsp; / &nbsp; 25.03 GB</div>
+            <h2>Spiral reference</h2>
+            <p>
+              After the colours appear, burn this half-light, half-dark pattern on a fresh disc. Its boundary
+              may wind around the disc many times.
+            </p>
+            <p>
+              Photograph the entire data side head-on, with even light from all directions. Keep the rim
+              visible. Use the original high-resolution photo.
+            </p>
+            <button id="spiralAction" class="outline">Build reference</button>
+          </section>
+          <section>
+            <div class="sample"><div class="example scan"></div></div>
+            <div class="caption">03 &nbsp; / &nbsp; Photo measurement</div>
+            <h2>Fit the spiral</h2>
+            <p>
+              Match your photo to the reference you burned. Mark the physical rim and inspect the fitted
+              boundary before applying it.
+            </p>
+            <label for="ref">Reference image</label
+            ><select id="ref"></select>
+            <button id="photo" class="primary">Measure photo <i data-icon="arrow"></i></button>
+            <input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp" hidden />
+          </section>
+        </div>
+        <div class="first" id="profileBox">
+          <i data-icon="spiral"></i>
+          <div>
+            <b id="current">No measured profile</b>
+            <p id="details">You can also import a matching DiscImageStudio Blu-ray preset as JSON.</p>
+          </div>
+          <button id="refine" class="outline" hidden>New reference</button
+          ><button id="export" class="outline" hidden>Save profile</button>
+        </div>
+      </section>
+
+      <section id="library" hidden class="innerPage">
+        <div class="pagehead">
+          <div>
+            <div class="caption" id="space"></div>
+            <h1>Disc images</h1>
+            <p>Simulation checks the encoded bytes. Optional readback compares them with the physical disc.</p>
+          </div>
+          <button class="outline" id="how"><i data-icon="disc"></i>How to burn</button>
+        </div>
+        <div id="jobList"></div>
+        <div class="first">
+          <i data-icon="info"></i>
+          <div>
+            <b>Use Burn.command in the Holodisx folder</b>
+            <p>
+              Choose whether to read the disc back, then confirm the write in Terminal. The recorder always
+              checks the image and blank media. Finder’s data disc option changes the sector layout.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="viewer">
+      <div class="row">
+        <h2 id="viewerTitle"></h2>
+        <button class="close" aria-label="Close">×</button>
+      </div>
+      <p id="viewerNote"></p>
+      <img id="viewImage" alt="Disc proof" />
+    </dialog>
+    <dialog id="measure">
+      <div class="row">
+        <h2>Measure the reference</h2>
+        <button class="close" aria-label="Close">×</button>
+      </div>
+      <p>
+        Click three widely spaced points on the outer physical rim. The cyan circle should follow the entire
+        edge. If the disc looks oval, retake the photo head-on.
+      </p>
+      <div class="photogrid">
+        <canvas id="photoCanvas"></canvas>
+        <div>
+          <p id="photoNote"></p>
+          <canvas id="plot" width="600" height="330" hidden></canvas>
+          <label>Refine rim automatically <input id="autoRim" type="checkbox" checked /></label
+          ><button class="outline" id="clear">Clear points</button
+          ><button id="fit" class="primary" disabled>Fit spiral</button
+          ><button class="primary" id="apply" hidden>Use result</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="message">
+      <div class="row">
+        <h2 id="subject"></h2>
+        <button class="close" aria-label="Close">×</button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

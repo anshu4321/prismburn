@@ -1,0 +1,255 @@
+:root {
+  color-scheme: dark;
+  --ink: #f3f5fa;
+  --line: #2d333b;
+  --muted: #acb5c5;
+  --mint: #a6f1e7;
+  --mono: ui-monospace, Menlo, monospace;
+  font:
+    16px -apple-system,
+    BlinkMacSystemFont,
+    'Helvetica Neue',
+    sans-serif;
+  color: var(--ink);
+  background: #0c0f14;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  max-width: 1430px;
+  margin: auto;
+  padding: 0 4vw;
+}
+header,
+footer,
+header strong,
+.actions,
+label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+header strong {
+  gap: 12px;
+  font-size: 25px;
+  letter-spacing: -1.2px;
+}
+i {
+  display: block;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: conic-gradient(#f9cc9e, #fba8eb, #9ba1ff, #9cecff, #e2fcc1, #f9cc9e);
+  mask: radial-gradient(transparent 0 22%, black 23%);
+}
+a {
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--mint);
+  font-weight: 550;
+}
+header a {
+  color: #d0d6e1;
+}
+a:hover {
+  text-decoration: underline;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(316px, 31%);
+  align-items: center;
+  gap: clamp(30px, 5vw, 88px);
+  padding: 32px 0;
+}
+.viewer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  background: radial-gradient(ellipse, #212937 0%, #10151d 58%, #0a0e13 94%);
+  border: 1px solid #242b33;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.viewer:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#afcbde21 1px, transparent 1.2px) center/22px 22px;
+  pointer-events: none;
+}
+canvas {
+  display: block;
+  position: relative;
+  width: min(100%, max(492px, 71svh));
+  height: auto;
+  touch-action: none;
+  cursor: grab;
+  filter: drop-shadow(0 16px 22px #0007);
+}
+canvas:active {
+  cursor: grabbing;
+}
+.tabs {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  background: #10141a;
+  border-radius: 12px;
+  margin: 20px 0 0;
+  z-index: 1;
+}
+button {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 550;
+  font-size: 14px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #1b2028;
+  padding: 13px 20px;
+}
+.tabs button {
+  padding: 8px 17px;
+  font-size: 13px;
+  border: none;
+  background: none;
+  color: var(--muted);
+}
+.tabs button[aria-pressed='true'] {
+  background: #2a323e;
+  color: white;
+}
+button:hover {
+  filter: brightness(1.18);
+}
+#hint {
+  position: relative;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  padding: 2px 12px 21px;
+}
+.panel {
+  padding: 10px 0;
+  min-width: 0;
+}
+small,
+footer,
+output {
+  font: 12px var(--mono);
+}
+small {
+  letter-spacing: 1.7px;
+  color: var(--mint);
+}
+h1 {
+  font-size: clamp(36px, 3.6vw, 57px);
+  margin: 13px 0 6px;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+}
+p {
+  font-size: 15px;
+  line-height: 1.52;
+  color: var(--muted);
+  margin: 0;
+}
+.controls,
+.note {
+  border-top: 1px solid var(--line);
+  margin-top: 25px;
+  padding-top: 3px;
+}
+label {
+  margin-top: 20px;
+  font-size: 15px;
+}
+output {
+  color: var(--mint);
+  font-size: 14px;
+}
+input[type='range'] {
+  width: 100%;
+  margin: 9px 0 0;
+  accent-color: var(--mint);
+  cursor: pointer;
+  height: 19px;
+}
+.actions {
+  margin-top: 24px;
+  gap: 10px;
+}
+#upload {
+  flex: 1;
+  background: var(--mint);
+  border-color: var(--mint);
+  color: #0b2328;
+}
+.privacy {
+  font-size: 13px;
+  margin-top: 12px;
+}
+h2 {
+  margin: 17px 0 7px;
+  font-size: 17px;
+  letter-spacing: -0.3px;
+}
+.note a {
+  display: inline-block;
+  margin-top: 13px;
+}
+footer {
+  padding: 21px 0 28px;
+  border-top: 1px solid var(--line);
+  color: #929eb2;
+  font-size: 11px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+@media (max-width: 780px) {
+  body {
+    max-width: 600px;
+  }
+  header {
+    padding: 17px 0;
+  }
+  header strong {
+    font-size: 22px;
+  }
+  main {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 16px 0 26px;
+  }
+  .tabs {
+    margin-top: 13px;
+  }
+  #hint {
+    padding-bottom: 13px;
+  }
+  .panel {
+    padding: 0 3px;
+  }
+  h1 {
+    margin-top: 6px;
+  }
+  .controls,
+  .note {
+    margin-top: 17px;
+  }
+  label {
+    margin-top: 13px;
+  }
+}

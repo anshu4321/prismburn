@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Holodisx · Blu-ray light simulator</title>
+    <meta
+      name="description"
+      content="Explore diffraction art on a Blu-ray disc. Move a virtual white light across Twin Signals or try your own picture."
+    />
+    <meta property="og:image" content="https://anshu4321.github.io/holodisx/daft-punk-led.png" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="demo.css" />
+    <script defer src="optics.js"></script>
+    <script defer src="demo.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong><i></i>Holodisx</strong>
+      <a href="https://github.com/anshu4321/holodisx">View on GitHub ↗</a>
+    </header>
+    <main>
+      <section class="viewer" aria-label="Interactive simulation">
+        <div class="tabs">
+          <button id="lit" aria-pressed="true">LED view</button>
+          <button id="flat" aria-pressed="false">Artwork</button>
+        </div>
+        <canvas
+          id="disc"
+          width="880"
+          height="880"
+          aria-label="Simulated light on the disc. Drag around its centre or use the sliders."
+        ></canvas>
+        <div id="hint" role="status">Drag around the disc to move the light</div>
+      </section>
+      <section class="panel" aria-label="Light and image controls">
+        <small>BLU-RAY LIGHT SIMULATOR</small>
+        <h1 id="name">Twin Signals</h1>
+        <p id="caption">Daft Punk fan artwork · 120 mm BD-R</p>
+        <div class="controls">
+          <label for="sector"
+            >Bright sector <output id="sectorValue" for="sector">0°</output></label
+          >
+          <input type="range" id="sector" min="-180" max="180" value="0" />
+          <label for="tilt">LED angle <output id="tiltValue" for="tilt">37°</output></label>
+          <input type="range" id="tilt" min="25" max="60" value="37" />
+          <label for="rotate"
+            >Artwork rotation <output id="rotateValue" for="rotate">0°</output></label
+          >
+          <input type="range" id="rotate" min="-180" max="180" value="0" />
+        </div>
+        <div class="actions">
+          <button id="upload">Choose an image</button>
+          <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+          <button id="reset">Reset</button>
+        </div>
+        <p class="privacy">Your image stays in this browser.</p>
+        <div class="note">
+          <h2>Why does it change colour?</h2>
+          <p>
+            Tiny repeating marks on the disc send different colours toward you as the light moves.
+            Try 0° for the helmets, then 90° for the pyramid and lettering.
+          </p>
+          <a href="https://github.com/anshu4321/holodisx#how-it-works"
+            >How to make a real disc ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      Optical estimate · Nominal spiral · Head-on view
+      <span>Holodisx v0.1 &nbsp; / &nbsp; RayInk</span>
+    </footer>
+  </body>
+</html>
